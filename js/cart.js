@@ -80,8 +80,12 @@ function finalizarPedido(datosCliente) {
     const fechaHora = `${ahora.getHours()}:${ahora.getMinutes().toString().padStart(2, '0')} ${ahora.getDate()}/${ahora.getMonth()+1}/${ahora.getFullYear()}`;
 
     const zoneSelect = document.getElementById('cust-zone');
-    const costoEnvio = zoneSelect ? parseInt(zoneSelect.options[zoneSelect.selectedIndex].getAttribute('data-costo') || 0) : 0;
-
+    let costoEnvio = 0;
+    
+    // Verificación de seguridad: Solo busca el costo si la lista existe, tiene opciones y el usuario seleccionó una.
+    if (zoneSelect && zoneSelect.options.length > 0 && zoneSelect.selectedIndex >= 0) {
+        costoEnvio = parseInt(zoneSelect.options[zoneSelect.selectedIndex].getAttribute('data-costo') || 0);
+    }
     let mensaje = `*NUEVO PEDIDO - ${TIENDA_CONFIG.nombre}*%0AOrden Nº *${nroPedido}* | ${fechaHora}%0A--------------------------%0A%0A`;
     
     let subtotal = 0;

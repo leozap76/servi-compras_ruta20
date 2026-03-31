@@ -251,7 +251,11 @@ function updateUI() {
         bar.classList.remove('translate-y-full', 'opacity-0');
         countEl.textContent = totalArticulos;
         if(itemsTextEl) itemsTextEl.textContent = totalArticulos === 1 ? '1 artículo' : `${totalArticulos} artículos`;
-        totalEl.textContent = `${TIENDA_CONFIG.moneda} ${precioTotal.toLocaleString()}`;
+        
+        // AQUÍ ESTÁ LA MAGIA: Le decimos que si no encuentra la moneda, use "$" por defecto
+        const simboloMoneda = TIENDA_CONFIG.moneda || "$"; 
+        totalEl.textContent = `${simboloMoneda} ${precioTotal.toLocaleString()}`;
+        
     } else {
         bar.classList.add('translate-y-full', 'opacity-0');
     }
