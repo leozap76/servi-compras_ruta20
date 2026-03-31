@@ -1,5 +1,5 @@
 const TIENDA_CONFIG = {
-    "nombre": "ServiCompras Ruta 20",
+    "nombre": "  ServiCompra Ruta 20",
     "telefono": "542665249105",
     "horario": {
         "turno1": {
